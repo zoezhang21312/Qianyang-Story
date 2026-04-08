@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif SC", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  /* 油画颜料色板 - 莫兰迪与前洋特色色系 */
+  --color-daiwa-green: #2F3E46;      /* 黛瓦青 */
+  --color-wood-brown: #7F5539;       /* 古木褐 */
+  --color-oil-yellow: #FEFAE0;       /* 油画暖黄 */
+  --color-morandi-grey: #BDB2FF;     /* 莫兰迪紫灰 */
+  --color-morandi-blue: #A8DADC;     /* 莫兰迪蓝 */
+  --color-morandi-clay: #E6BEAE;     /* 莫兰迪陶土 */
+  
+  --color-primary: #2F3E46;          /* 使用黛瓦青作为主色 */
+  --color-primary-container: #526D82;
+  --color-secondary: #7F5539;        /* 使用古木褐作为次色 */
+  --color-secondary-container: #DDB892;
+  --color-surface: #FDFCF0;          /* 暖调画布色 */
+  --color-surface-container: #F1F0E8;
+  --color-surface-container-low: #F8F7F0;
+  --color-surface-container-high: #E3E1D9;
+  --color-on-surface: #2C3333;
+  --color-on-surface-variant: #526D82;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+    background-image: url("https://www.transparenttextures.com/patterns/canvas-orange.png"); /* 画布纹理 */
+    background-blend-mode: multiply;
+  }
+}
+
+/* 笔触动效 */
+.brush-stroke {
+  position: relative;
+  overflow: hidden;
+}
+
+.brush-stroke::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 8px;
+  background: var(--color-secondary-container);
+  opacity: 0.6;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.group:hover .brush-stroke::after {
+  width: 100%;
+}
+
+.organic-shape {
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 40%;
+}
+
+.glass-header {
+  background: rgba(253, 252, 240, 0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(47, 62, 70, 0.05);
+}
+
+/* 模拟油画颜料化开的动画 */
+@keyframes paint-spread {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+  }
+  100% {
+    clip-path: circle(150% at 50% 50%);
+    opacity: 1;
+  }
+}
+
+.paint-reveal {
+  animation: paint-spread 1.5s ease-out forwards;
+}
+
+/* 留白艺术 - 增加默认间距 */
+.gallery-spacing {
+  @apply my-20 md:my-32;
+}
+
+.section-title-spacing {
+  @apply mb-12 md:mb-20;
+}
+
+/* 隐藏滚动条但保留滚动功能 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
